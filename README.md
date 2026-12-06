@@ -21,11 +21,40 @@ Programa: Python 3 (biblioteca psycopg2)
 
 ## Como executar
 
-    createdb xadrez
-    psql -d xadrez -f 01_schema.sql -f 02_restricoes.sql -f 03_dados.sql
+### 1. Criar e povoar o banco
+
+No Windows, abrir o SQL Shell (psql) pelo menu Iniciar, dar Enter nas
+perguntas e digitar a senha do usuario postgres. Depois rodar, trocando o
+caminho pelo da pasta onde estao os arquivos (com barra normal):
+
+    create database xadrez;
+    \c xadrez
+    \i 'C:/caminho/da/pasta/01_schema.sql'
+    \i 'C:/caminho/da/pasta/02_restricoes.sql'
+    \i 'C:/caminho/da/pasta/03_dados.sql'
+    \i 'C:/caminho/da/pasta/04_consultas.sql'
+
+Obs: no Windows o psql e o createdb nao ficam no PATH, por isso o caminho
+mais facil e pelo SQL Shell.
+
+No Linux ou Mac:
+
+    createdb -U postgres xadrez
+    psql -U postgres -d xadrez -f 01_schema.sql -f 02_restricoes.sql -f 03_dados.sql -f 04_consultas.sql
+
+### 2. Rodar o programa
+
+Precisa do Python 3:
+
     pip install psycopg2-binary
     python menu.py
 
-Tambem da para criar e povoar o banco pela opcao 7 do menu. Se o usuario ou
-a senha do PostgreSQL forem diferentes de postgres/postgres, mudar em
-DB_CONFIG no menu.py ou usar as variaveis PGUSER e PGPASSWORD.
+O programa usa o usuario postgres e a senha postgres. Se a senha for outra,
+definir antes de rodar:
+
+- cmd do Windows: set PGPASSWORD=suasenha
+- PowerShell: $env:PGPASSWORD="suasenha"
+- Git Bash, Linux ou Mac: export PGPASSWORD=suasenha
+
+A opcao 7 do menu recria e povoa o banco usando os scripts, mas o banco
+xadrez precisa existir antes (mesmo vazio).

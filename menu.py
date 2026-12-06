@@ -164,10 +164,21 @@ TESTES = [
 
 
 def conectar():
+    # No Windows, quando a conexao falha, a mensagem do servidor pode vir com
+    # acento e o psycopg2 da UnicodeDecodeError. Nos dois casos o problema e a
+    # conexao (banco nao criado ou senha errada).
     try:
         return psycopg2.connect(**DB_CONFIG)
-    except psycopg2.OperationalError as e:
-        sys.exit(f"Nao foi possivel conectar ao banco {DB_CONFIG['dbname']}:\n{e}")
+    except (psycopg2.OperationalError, UnicodeDecodeError) as e:
+        sys.exit(
+            f"Nao foi possivel conectar ao banco '{DB_CONFIG['dbname']}' "
+            f"com o usuario '{DB_CONFIG['user']}'.\n"
+            "Confira se:\n"
+            "  - o PostgreSQL esta instalado e rodando\n"
+            "  - o banco xadrez foi criado (create database xadrez;)\n"
+            "  - a senha esta certa (PGPASSWORD ou DB_CONFIG no menu.py)\n"
+            f"Detalhe: {e!r}"
+        )
 
 
 def imprimir(cur):
