@@ -2,7 +2,7 @@
 -- Amanda Maria Ferreira da Silva (15437864)
 -- Ana Marina Cosendey Garcia (15648608)
 -- Isabella De Sousa Santana (16941052)
--- Lucas Correa Meira (15685588)
+-- Lucas Correa Meira (15695588)
 -- Insercao dos dados de teste
 --
 -- Tudo em uma transacao so, porque as restricoes R1, R3 e R5 so sao
