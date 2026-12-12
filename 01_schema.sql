@@ -2,7 +2,7 @@
 -- Amanda Maria Ferreira da Silva (15437864)
 -- Ana Marina Cosendey Garcia (15648608)
 -- Isabella De Sousa Santana (16941052)
--- Lucas Correa Meira (15685588)
+-- Lucas Correa Meira (15695588)
 -- SGBD: PostgreSQL 16
 --
 -- Script de criacao (mesmo esquema da Parte 2)
