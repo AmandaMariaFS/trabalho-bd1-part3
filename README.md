@@ -5,7 +5,7 @@ Ana Marina Cosendey Garcia (15648608)
 Isabella De Sousa Santana (16941052)
 Lucas Correa Meira (15695588)
 
-Video de apresentacao: (colocar o link aqui)
+Video de apresentacao: https://drive.google.com/drive/folders/164axIAYV01joFSaH1MS1hW5z1UXssgtv?usp=sharing
 
 SGBD: PostgreSQL 16
 Programa: Python 3 (biblioteca psycopg2)
